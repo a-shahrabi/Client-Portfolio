@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Bee, a Toronto-based designer and interdisciplinary artist.">
+  <title>Bee — Designer &amp; Interdisciplinary Artist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest:#20350d;
+      --forest-2:#2d4318;
+      --moss:#6d7550;
+      --parchment:#eee7d9;
+      --sand:#d1beab;
+      --paper:#f7f1e5;
+      --ink:#192013;
+      --rust:#874733;
+      --line:rgba(32,53,13,.28);
+      --serif:"Cormorant Garamond", Georgia, serif;
+      --sans:"Archivo", Arial, sans-serif;
+      --gutter:clamp(1.1rem,4vw,4.5rem);
+    }
+
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      background:var(--sand);
+      color:var(--ink);
+      font-family:var(--sans);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.16;
+      z-index:20;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode:multiply;
+      animation:grainShift 8s steps(8) infinite;
+    }
+    a { color:inherit; text-decoration:none; }
+    a:hover { color:var(--rust); }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline:2px solid var(--rust);
+      outline-offset:4px;
+    }
+    ::selection { background:var(--forest); color:var(--paper); }
+    .eyebrow { font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; font-weight:600; }
+    .script { font-family:var(--serif); font-style:italic; }
+
+    nav {
+      position:absolute;
+      inset:0 0 auto;
+      z-index:5;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:1.35rem var(--gutter);
+      color:var(--paper);
+      border-bottom:1px solid rgba(247,241,229,.35);
+    }
+    .nav-mark { font-family:var(--serif); font-size:1.65rem; font-style:italic; }
+    .nav-links { display:flex; gap:clamp(1rem,3vw,2.5rem); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; }
+
+    .hero {
+      min-height:100svh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      border-bottom:1px solid var(--forest);
+    }
+    .hero-copy {
+      min-height:100svh;
+      background:var(--forest);
+      color:var(--paper);
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      padding:8rem var(--gutter) clamp(3rem,7vw,5rem);
+    }
+    .hero-copy .eyebrow { color:var(--sand); margin-bottom:1.8rem; }
+    h1 {
+      font-family:var(--serif);
+      font-weight:400;
+      font-size:clamp(4rem,9vw,8.5rem);
+      line-height:.78;
+      letter-spacing:-.045em;
+      max-width:7ch;
+    }
+    h1 span { display:block; margin-left:.6em; font-style:italic; color:var(--sand); }
+    .hero-intro { max-width:34rem; margin-top:3rem; display:grid; grid-template-columns:4rem 1fr; gap:1rem; align-items:start; }
+    .hero-intro::before { content:""; height:1px; background:var(--sand); margin-top:.8rem; }
+    .hero-intro p { font-family:var(--serif); font-size:clamp(1.1rem,1.7vw,1.35rem); line-height:1.35; }
+    .hero-art {
+      position:relative;
+      min-height:100svh;
+      background:var(--sand);
+      overflow:hidden;
+      padding:7rem clamp(1.5rem,5vw,5rem) 3rem;
+    }
+    .hero-art::before {
+      content:"";
+      position:absolute;
+      width:68%;
+      aspect-ratio:1;
+      border:1px solid var(--forest);
+      border-radius:50%;
+      top:18%;
+      left:16%;
+      opacity:.5;
+    }
+    .paper-card {
+      position:absolute;
+      background:var(--paper);
+      border:1px solid rgba(25,32,19,.35);
+      box-shadow:0 18px 42px rgba(25,32,19,.18);
+      padding:clamp(.65rem,1.4vw,1rem);
+      --px:0px;
+      --py:0px;
+      will-change:transform;
+      transform:translate3d(var(--px),var(--py),0) rotate(var(--rot-a));
+      animation:paperFloat var(--float-speed,9s) ease-in-out var(--float-delay,0s) infinite;
+    }
+    .paper-card::after { content:""; display:block; position:absolute; inset:7px; border:1px solid rgba(32,53,13,.15); pointer-events:none; }
+    .paper-card.one { width:52%; left:10%; top:18%; --rot-a:-4deg; --rot-b:-2.8deg; --float-speed:10s; }
+    .paper-card.two { width:44%; right:7%; top:39%; --rot-a:5deg; --rot-b:3.8deg; --float-speed:12s; --float-delay:-3s; }
+    .paper-card.three { width:42%; left:18%; bottom:5%; --rot-a:2deg; --rot-b:3deg; --float-speed:11s; --float-delay:-6s; }
+    @keyframes paperFloat {
+      0%,100% { transform:translate3d(var(--px),var(--py),0) rotate(var(--rot-a)); }
+      50% { transform:translate3d(var(--px),calc(var(--py) - 11px),0) rotate(var(--rot-b)); }
+    }
+    @keyframes grainShift {
+      0%,100% { transform:translate(0,0); }
+      20% { transform:translate(-1.5%,1%); }
+      40% { transform:translate(1%,-1.5%); }
+      60% { transform:translate(1.5%,1%); }
+      80% { transform:translate(-1%,-1%); }
+    }
+    .art-well {
+      position:relative;
+      aspect-ratio:4/3;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      background:
+        linear-gradient(135deg,transparent 49.8%,rgba(32,53,13,.24) 50%,transparent 50.2%),
+        linear-gradient(45deg,transparent 49.8%,rgba(32,53,13,.24) 50%,transparent 50.2%),
+        #ddd6c5;
+      color:var(--forest);
+    }
+    .art-well::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(110deg,transparent 25%,rgba(247,241,229,.2) 47%,transparent 68%);
+      transform:translateX(-120%);
+      transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
+    }
+    .art-well img { width:100%; height:100%; object-fit:cover; display:block; }
+    .art-well span { background:var(--paper); padding:.35rem .6rem; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; z-index:1; }
+    .paper-card p { margin-top:.7rem; font-family:var(--serif); font-style:italic; font-size:.9rem; }
+    .hero-number { position:absolute; right:var(--gutter); bottom:2rem; font-family:var(--serif); font-size:4rem; color:rgba(32,53,13,.35); }
+
+    .marquee {
+      overflow:hidden;
+      background:var(--rust);
+      color:var(--paper);
+      border-bottom:1px solid var(--forest);
+      white-space:nowrap;
+      padding:.8rem 0;
+    }
+    .marquee-inner { display:inline-block; min-width:100%; animation:drift 24s linear infinite; font-family:var(--serif); font-size:1.25rem; font-style:italic; letter-spacing:.05em; }
+    @keyframes drift { to { transform:translateX(-50%); } }
+
+    section { padding:clamp(5rem,10vw,9rem) var(--gutter); }
+    .section-label { display:flex; align-items:center; gap:1rem; color:var(--rust); margin-bottom:2.5rem; }
+    .section-label::after { content:""; flex:1; height:1px; background:currentColor; opacity:.45; }
+    h2 { font-family:var(--serif); font-weight:400; font-size:clamp(3rem,6.5vw,6.5rem); line-height:.9; letter-spacing:-.035em; }
+
+    .about { background:var(--parchment); }
+    .about-grid { display:grid; grid-template-columns:.8fr 1.35fr; gap:clamp(2.5rem,8vw,8rem); align-items:start; }
+    .about-aside { position:sticky; top:2rem; }
+    .about-aside p { margin-top:1.5rem; font-family:var(--serif); font-style:italic; font-size:1.25rem; color:var(--moss); max-width:24ch; }
+    .bio { font-family:var(--serif); font-size:clamp(1.4rem,2.4vw,2.1rem); line-height:1.45; }
+    .bio p + p { margin-top:1.4em; }
+    .bio em { color:var(--rust); }
+
+    .practice { background:var(--forest); color:var(--paper); }
+    .practice .section-label { color:var(--sand); }
+    .practice-head { display:flex; align-items:end; justify-content:space-between; gap:2rem; margin-bottom:4rem; }
+    .practice-head > p { max-width:30ch; color:var(--sand); font-family:var(--serif); font-style:italic; font-size:1.15rem; }
+    .project-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(1rem,2.2vw,2rem); }
+    .project { grid-column:span 6; border-top:1px solid rgba(247,241,229,.5); padding-top:1.1rem; margin-bottom:3rem; }
+    .project:nth-child(3n+2) { grid-column:7/span 5; margin-top:7rem; }
+    .project:nth-child(3n) { grid-column:2/span 6; }
+    .project-meta { display:flex; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+    .project h3 { font-family:var(--serif); font-size:clamp(1.8rem,3vw,2.7rem); font-weight:400; line-height:1; }
+    .project .year { color:var(--sand); font-size:.7rem; letter-spacing:.14em; }
+    .project .art-well { aspect-ratio:16/10; background-color:var(--moss); }
+    .project .art-well {
+      clip-path:inset(0 100% 0 0);
+      transition:clip-path 1.15s cubic-bezier(.65,0,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);
+    }
+    .practice.in .project .art-well { clip-path:inset(0); }
+    .practice.in .project:nth-child(2) .art-well { transition-delay:.12s; }
+    .practice.in .project:nth-child(3) .art-well { transition-delay:.2s; }
+    .practice.in .project:nth-child(4) .art-well { transition-delay:.28s; }
+    .project h3 { transition:color .35s ease,transform .35s ease; }
+    .project:hover h3 { color:var(--sand); transform:translateX(.35rem); }
+    .project:hover .art-well { transform:scale(.985) rotate(-.35deg); }
+    .project:hover .art-well::after,.paper-card:hover .art-well::after { transform:translateX(120%); }
+    .project p { color:var(--sand); font-size:.82rem; max-width:52ch; margin-top:1rem; }
+
+    .archive { background:var(--sand); }
+    .archive-row {
+      display:grid;
+      grid-template-columns:5rem 1.1fr 1fr;
+      gap:clamp(1rem,4vw,4rem);
+      padding:1.5rem 0;
+      border-bottom:1px solid var(--line);
+      align-items:baseline;
+    }
+    .archive-row:first-of-type { border-top:1px solid var(--forest); }
+    .archive-row time { color:var(--rust); font-family:var(--serif); font-size:1.3rem; }
+    .archive-row h3 { font-family:var(--serif); font-weight:500; font-size:clamp(1.25rem,2vw,1.7rem); line-height:1.2; }
+    .archive-row p { font-size:.78rem; color:var(--forest-2); }
+
+    .details { background:var(--paper); }
+    .details-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:clamp(2rem,5vw,5rem); }
+    .details h3 { font-family:var(--serif); font-size:2rem; font-weight:400; border-bottom:1px solid var(--forest); padding-bottom:.6rem; margin-bottom:1.5rem; }
+    .detail-item + .detail-item { margin-top:1.5rem; }
+    .detail-item h4 { font-family:var(--serif); font-size:1.25rem; line-height:1.25; }
+    .detail-item p, .details li { font-size:.82rem; margin-top:.3rem; color:var(--forest-2); }
+    .details ul { list-style:none; }
+    .details li { padding:.55rem 0; border-bottom:1px solid rgba(32,53,13,.18); }
+
+    footer { background:var(--forest); color:var(--paper); padding:clamp(5rem,10vw,9rem) var(--gutter) 2rem; }
+    .footer-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(3rem,8vw,8rem); }
+    footer h2 { max-width:8ch; }
+    footer h2 em { color:var(--sand); font-weight:400; }
+    .contact-form { padding-top:1rem; }
+    .field { margin-bottom:1.4rem; }
+    .field label { display:block; font-size:.64rem; letter-spacing:.18em; text-transform:uppercase; color:var(--sand); margin-bottom:.35rem; }
+    .field input, .field textarea { width:100%; border:0; border-bottom:1px solid rgba(247,241,229,.45); background:transparent; color:var(--paper); padding:.65rem 0; border-radius:0; font:inherit; }
+    .field textarea { min-height:7rem; resize:vertical; }
+    .field input::placeholder, .field textarea::placeholder { color:rgba(247,241,229,.45); font-family:var(--serif); font-style:italic; }
+    .field .error { display:none; color:#e0a78f; font-family:var(--serif); font-style:italic; font-size:.82rem; margin-top:.3rem; }
+    .field.invalid .error { display:block; }
+    .submit { margin-top:1rem; border:1px solid var(--paper); background:var(--paper); color:var(--forest); padding:.85rem 1.5rem; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; }
+    .submit:hover { background:var(--sand); }
+    .form-status { margin-top:1rem; min-height:1.4em; color:var(--sand); font-family:var(--serif); font-style:italic; }
+    .fine-print { display:flex; justify-content:space-between; gap:1rem; margin-top:6rem; padding-top:1rem; border-top:1px solid rgba(247,241,229,.3); color:var(--sand); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .75s ease,transform .75s ease; }
+    .reveal.in { opacity:1; transform:none; }
+    .reveal h2,.reveal .section-label {
+      opacity:0;
+      transform:translateY(1.1rem);
+      transition:opacity .7s ease .12s,transform .9s cubic-bezier(.2,.7,.2,1) .12s;
+    }
+    .reveal h2 { clip-path:inset(0 0 100%); transition:opacity .7s ease .16s,transform .9s cubic-bezier(.2,.7,.2,1) .16s,clip-path 1s cubic-bezier(.65,0,.2,1) .16s; }
+    .reveal.in h2,.reveal.in .section-label { opacity:1; transform:none; clip-path:inset(0); }
+    .archive-row { opacity:0; transform:translateX(-1rem); transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1); }
+    .archive.in .archive-row { opacity:1; transform:none; }
+    .archive.in .archive-row:nth-of-type(2) { transition-delay:.06s; }
+    .archive.in .archive-row:nth-of-type(3) { transition-delay:.12s; }
+    .archive.in .archive-row:nth-of-type(4) { transition-delay:.18s; }
+    .archive.in .archive-row:nth-of-type(5) { transition-delay:.24s; }
+    .archive.in .archive-row:nth-of-type(6) { transition-delay:.3s; }
+    nav { animation:navEnter .8s ease both; }
+    .hero-copy .eyebrow { animation:heroEnter .8s ease .18s both; }
+    .hero h1 { animation:titleUncover 1.2s cubic-bezier(.65,0,.2,1) .2s both; }
+    .hero-intro { animation:heroEnter .9s ease .65s both; }
+    .hero-art { animation:heroArtEnter 1.1s cubic-bezier(.2,.7,.2,1) .1s both; }
+    @keyframes navEnter { from { opacity:0; transform:translateY(-1rem); } }
+    @keyframes heroEnter { from { opacity:0; transform:translateY(1.25rem); } }
+    @keyframes titleUncover { from { opacity:0; clip-path:inset(0 0 100%); transform:translateY(2rem); } to { opacity:1; clip-path:inset(0); transform:none; } }
+    @keyframes heroArtEnter { from { opacity:0; clip-path:inset(0 0 0 100%); } to { opacity:1; clip-path:inset(0); } }
+
+    @media (max-width:850px) {
+      .hero { grid-template-columns:1fr; }
+      .hero-copy,.hero-art { min-height:75svh; }
+      .hero-art { min-height:80svh; }
+      .nav-links a:nth-child(2),.nav-links a:nth-child(3) { display:none; }
+      .about-grid,.footer-grid { grid-template-columns:1fr; }
+      .about-aside { position:static; }
+      .practice-head { display:block; }
+      .practice-head > p { margin-top:1.5rem; }
+      .project,.project:nth-child(3n+2),.project:nth-child(3n) { grid-column:span 12; margin-top:0; }
+      .details-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:560px) {
+      .archive-row { grid-template-columns:3.5rem 1fr; }
+      .archive-row p { grid-column:2; }
+      .paper-card.one { width:63%; left:5%; }
+      .paper-card.two { width:55%; right:3%; }
+      .paper-card.three { width:52%; left:10%; }
+      .fine-print { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+      .marquee-inner { animation:none; }
+      .reveal,.reveal h2,.reveal .section-label,.archive-row { opacity:1; transform:none; clip-path:none; transition:none; }
+      .project .art-well { clip-path:none; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a class="nav-mark" href="#top">Bee</a>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#archive">Archive</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">Toronto · Designer &amp; interdisciplinary artist</p>
+      <h1>Form <span>of Memory</span></h1>
+      <div class="hero-intro"><p>Working between print, collage and material research—gathering fragments into new arrangements of belonging.</p></div>
+    </div>
+    <div class="hero-art" aria-label="Selected artwork collage">
+      <figure class="paper-card one" data-depth="0.45"><div class="art-well"><span>Add artwork 01</span></div><p>Fragments of place, mixed media</p></figure>
+      <figure class="paper-card two" data-depth="0.8"><div class="art-well"><span>Add artwork 02</span></div><p>Image transfer &amp; textile</p></figure>
+      <figure class="paper-card three" data-depth="0.62"><div class="art-well"><span>Add artwork 03</span></div><p>Research archive, ongoing</p></figure>
+      <span class="hero-number" aria-hidden="true">01</span>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-inner">Graphic design · Collage · Material research · Community practice · Graphic design · Collage · Material research · Community practice · </div></div>
+
+  <main>
+    <section class="about reveal" id="about">
+      <div class="section-label eyebrow">01 · About the artist</div>
+      <div class="about-grid">
+        <div class="about-aside"><h2>A trace<br><span class="script">in memory</span></h2><p>Identity, place and the layered logic of collage run through both sides of the practice.</p></div>
+        <div class="bio">
+          <p>Bee is a Toronto-based graphic designer and interdisciplinary artist whose work moves between commercial print production and research-driven art practice.</p>
+          <p>She holds a Master of Design from NSCAD University, where her thesis—<em>Collaging Polemic Jewelry</em>—used collage, autoethnography and material experimentation to examine Iranian women’s experiences of public space.</p>
+          <p>Across both tracks, the method is the same: gathering images, textiles and histories, then recomposing them into new arrangements of belonging.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice reveal" id="work">
+      <div class="section-label eyebrow">02 · Selected work &amp; practice</div>
+      <div class="practice-head"><h2>Gathered<br><span class="script">fragments</span></h2><p>A selection across design, art, research and socially engaged practice.</p></div>
+      <div class="project-grid">
+        <article class="project"><div class="project-meta"><h3>Print &amp; Pre-press</h3><span class="year">2025—PRESENT</span></div><div class="art-well"><span>Add print-production image</span></div><p>Pre-press graphic art and selected print-production work at SupremeX Inc., Toronto.</p></article>
+        <article class="project"><div class="project-meta"><h3>Collaging Polemic Jewelry</h3><span class="year">2021</span></div><div class="art-well"><span>Add thesis artwork</span></div><p>An interdisciplinary project exploring Iranian women’s experiences of public space through collage, autoethnography and material experimentation.</p></article>
+        <article class="project"><div class="project-meta"><h3>Woman, Life, Freedom</h3><span class="year">2023</span></div><div class="art-well"><span>Add workshop documentation</span></div><p>A collaborative collage workshop with the Alberta Council for Global Cooperation and Iranian Heritage Society of Edmonton.</p></article>
+        <article class="project"><div class="project-meta"><h3>Screen Print &amp; Apparel</h3><span class="year">2021—2025</span></div><div class="art-well"><span>Add embroidery / screen-print image</span></div><p>Graphic coordination, apparel decoration and screen-print production in Halifax.</p></article>
+      </div>
+    </section>
+
+    <section class="archive reveal" id="archive">
+      <div class="section-label eyebrow">03 · Exhibitions &amp; presentations</div>
+      <h2 style="margin-bottom:3rem">Stories <span class="script">held in place</span></h2>
+      <div class="archive-row"><time>2022</time><h3>Human Rights in Iran</h3><p>Halifax Central Library · Halifax, NS</p></div>
+      <div class="archive-row"><time>2022</time><h3>#WomanLifeFreedom in Iran and Around the World</h3><p>Alberta Council for Global Cooperation &amp; Centre for Global Education · Edmonton, AB</p></div>
+      <div class="archive-row"><time>2022</time><h3>Mapping Sites of Difficult History</h3><p>Design Seminar, NSCAD University · Halifax, NS</p></div>
+      <div class="archive-row"><time>2021</time><h3>Collaging Identities</h3><p>Intercultural Communication, NSCAD University · Halifax / Online</p></div>
+      <div class="archive-row"><time>2020</time><h3>The Unbearable Lightness</h3><p>Anna Leonowens Gallery, NSCAD University · Halifax / Online</p></div>
+    </section>
+
+    <section class="details reveal" id="details">
+      <div class="section-label eyebrow">04 · Education, skills &amp; community</div>
+      <div class="details-grid">
+        <div><h3>Education</h3><div class="detail-item"><h4>Master of Design, Interdisciplinary Design</h4><p>NSCAD University · Halifax · 2021</p></div><div class="detail-item"><h4>Bachelor of Arts, Industrial Design</h4><p>Art University of Tehran · 2015</p></div></div>
+        <div><h3>Materials &amp; Methods</h3><ul><li>Adobe Creative Suite</li><li>Mixed-media collage</li><li>Image-transfer processes</li><li>Textile &amp; stitching</li><li>Visual documentation</li></ul></div>
+        <div><h3>Community</h3><ul><li>Woman, Life, Freedom Group</li><li>Sexual Violence Working Group</li><li>Canadian Cancer Society</li><li>Workshop facilitation</li><li>Community-engaged art</li></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-grid">
+      <div><div class="section-label eyebrow">05 · Contact</div><h2>Let’s make<br><em>something meaningful.</em></h2></div>
+      <div class="contact-form">
+        <form id="contactForm" action="YOUR_FORM_ENDPOINT_HERE" method="post" novalidate>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" placeholder="Your name" required><p class="error">Please enter your name.</p></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><p class="error">Please enter a valid email.</p></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me about your project" required></textarea><p class="error">Please add a message.</p></div>
+          <button class="submit" type="submit">Send an inquiry</button><p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="fine-print"><span>Bee · MDES · Toronto, Ontario</span><span>Designer &amp; interdisciplinary artist</span></div>
+  </footer>
+
+  <script>
+    const reveals=document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}}),{threshold:.08});reveals.forEach(el=>observer.observe(el))}else{reveals.forEach(el=>el.classList.add('in'))}
+
+    /* layered collage motion — pointer plus slow scroll parallax */
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const heroArt=document.querySelector('.hero-art');
+    const cards=[...document.querySelectorAll('.paper-card')];
+    if(!reduceMotion&&heroArt&&cards.length){
+      let pointerX=0,pointerY=0,scrollY=window.scrollY,frame;
+      const paint=()=>{
+        frame=null;
+        const scrollTravel=Math.min(scrollY,window.innerHeight)*.055;
+        cards.forEach(card=>{
+          const depth=Number(card.dataset.depth)||.5;
+          card.style.setProperty('--px',`${pointerX*depth}px`);
+          card.style.setProperty('--py',`${pointerY*depth-scrollTravel*depth}px`);
+        });
+      };
+      const requestPaint=()=>{if(!frame)frame=requestAnimationFrame(paint)};
+      heroArt.addEventListener('pointermove',event=>{
+        const box=heroArt.getBoundingClientRect();
+        pointerX=((event.clientX-box.left)/box.width-.5)*18;
+        pointerY=((event.clientY-box.top)/box.height-.5)*14;
+        requestPaint();
+      });
+      heroArt.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;requestPaint()});
+      window.addEventListener('scroll',()=>{scrollY=window.scrollY;requestPaint()},{passive:true});
+      paint();
+    }
+
+    const form=document.getElementById('contactForm');
+    const status=document.getElementById('formStatus');
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      let valid=true;
+      form.querySelectorAll('input,textarea').forEach(field=>{const okay=field.type==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim()):field.value.trim().length>0;field.closest('.field').classList.toggle('invalid',!okay);if(!okay)valid=false});
+      if(!valid){status.textContent='Please complete the fields above.';return}
+      if(form.action.includes('YOUR_FORM_ENDPOINT_HERE')){status.textContent='Connect your form endpoint before publishing.';return}
+      status.textContent='Sending…';
+      try{const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});if(!response.ok)throw new Error();form.reset();status.textContent='Thank you—your message has been sent.'}catch{status.textContent='Something went wrong. Please try again.'}
+    });
+  </script>
+</body>
+</html>
